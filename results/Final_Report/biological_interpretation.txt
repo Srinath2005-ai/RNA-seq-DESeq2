@@ -1,0 +1,7 @@
+The RNA-seq differential expression analysis identified multiple genes that were significantly differentially expressed between Resistant and Sensitive samples. These genes represent potential molecular biomarkers associated with the biological condition under investigation.
+
+Gene Ontology enrichment analysis demonstrated that the differentially expressed genes participate in several important biological processes, indicating coordinated functional changes rather than isolated gene expression differences.
+
+KEGG pathway analysis identified significant enrichment of Ribosome and Ribosome Biogenesis in Eukaryotes pathways. These pathways are responsible for protein synthesis and ribosome assembly, suggesting that translational regulation and protein production are altered between the Resistant and Sensitive groups.
+
+Overall, the enrichment of ribosome-related pathways indicates increased cellular biosynthetic activity and altered translational machinery, which may contribute to the molecular mechanisms underlying the observed phenotype. These findings provide candidate biomarkers and biological pathways for future experimental validation.

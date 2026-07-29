@@ -1,0 +1,26 @@
+{
+    "id": "DCD679ED",
+    "path": "~/RNA-seq-DESeq2/r/13_create_metadata.R",
+    "project_path": "r/13_create_metadata.R",
+    "type": "r_source",
+    "hash": "0",
+    "contents": "",
+    "dirty": false,
+    "created": 1784290648518.0,
+    "source_on_save": false,
+    "relative_order": 6,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "9,0",
+        "scrollLine": "0"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1784291348,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1784291348643,
+    "read_only": false,
+    "read_only_alternatives": []
+}

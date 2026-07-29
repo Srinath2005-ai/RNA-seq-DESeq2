@@ -1,0 +1,5 @@
+
+
+The RNA-seq differential expression analysis identified significant molecular differences between Resistant and Sensitive samples. Functional enrichment analysis highlighted ribosome-related biological pathways, suggesting altered protein synthesis and translational regulation. These results provide candidate biomarkers for future experimental validation.
+
+

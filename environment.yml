@@ -1,0 +1,20 @@
+name: ngs-pipeline
+
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - python=3.10
+  - fastqc
+  - fastp
+  - bwa
+  - samtools
+  - bcftools
+  - seqtk
+  - sra-tools
+  - nextflow
+  - multiqc
+  - pandas
+  - matplotlib
+  - jupyterlab
