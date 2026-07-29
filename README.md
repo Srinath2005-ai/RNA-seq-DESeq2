@@ -225,7 +225,7 @@ RNA-seq-DESeq2/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/RNA-seq-DESeq2.git
+git clone https://github.com/Srinath2005-ai/RNA-seq-DESeq2
 ```
 
 Move into the project directory:
