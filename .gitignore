@@ -1,0 +1,29 @@
+# R session and package build artefacts
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rcheck/
+*.tar.gz
+
+# renv local library and cache (keep renv.lock under version control)
+renv/library/
+renv/staging/
+
+# Python and editor artefacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+
+# Local logs and temporary files
+*.log
+*.tmp
+*.swp
