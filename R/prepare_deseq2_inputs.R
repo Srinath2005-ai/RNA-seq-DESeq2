@@ -3,12 +3,12 @@
 prepare_deseq2_inputs <- function(counts, metadata,
                                  gene_id_col = "gene_id",
                                  sample_id_col = "Sample",
-                                 condition_col = "Condition") {
+                                 condition_col = "Condition",
+                                 annotation_cols = "gene_symbol") {
   if (!is.data.frame(counts)) {
     stop("`counts` must be a data frame.", call. = FALSE)
   }
-  required_gene <- gene_id_col
-  if (!required_gene %in% names(counts)) {
+  if (!gene_id_col %in% names(counts)) {
     stop("Count table is missing gene ID column: ", gene_id_col, call. = FALSE)
   }
   gene_ids <- as.character(counts[[gene_id_col]])
@@ -19,19 +19,22 @@ prepare_deseq2_inputs <- function(counts, metadata,
     stop("Gene identifiers must be unique before DESeq2 analysis.", call. = FALSE)
   }
 
+  if (!is.data.frame(metadata)) {
+    stop("`metadata` must be a data frame.", call. = FALSE)
+  }
+  if (!sample_id_col %in% names(metadata)) {
+    stop("Metadata is missing sample ID column: ", sample_id_col, call. = FALSE)
+  }
+  annotation_cols <- intersect(annotation_cols, names(counts))
+  sample_columns <- setdiff(names(counts), c(gene_id_col, annotation_cols))
   validate_sample_metadata(
     metadata,
-    count_samples = as.character(metadata[[sample_id_col]]),
+    count_samples = sample_columns,
     sample_id_col = sample_id_col,
     condition_col = condition_col
   )
-  sample_ids <- as.character(metadata[[sample_id_col]])
-  absent_columns <- setdiff(sample_ids, names(counts))
-  if (length(absent_columns)) {
-    stop("Count table is missing sample column(s): ",
-         paste(absent_columns, collapse = ", "), call. = FALSE)
-  }
 
+  sample_ids <- as.character(metadata[[sample_id_col]])
   count_matrix <- as.matrix(counts[, sample_ids, drop = FALSE])
   suppressWarnings(storage.mode(count_matrix) <- "numeric")
   if (anyNA(count_matrix) || any(!is.finite(count_matrix))) {
