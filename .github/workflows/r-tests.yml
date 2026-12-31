@@ -1,4 +1,4 @@
-name: R tests
+name: R tests and input validation
 
 on:
   push:
@@ -25,5 +25,8 @@ jobs:
       - name: Install test dependencies
         run: Rscript -e 'install.packages("testthat", repos = "https://cloud.r-project.org")'
 
-      - name: Run validation tests
+      - name: Run unit tests
         run: Rscript tests/testthat.R
+
+      - name: Validate the committed count matrix and metadata
+        run: Rscript scripts/validate_project_inputs.R
