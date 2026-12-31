@@ -29,5 +29,5 @@ testthat::test_that("DESeq2 input preparation rejects TPM-like and malformed inp
   duplicate <- data.frame(gene_id = c("g1", "g1"), S1 = c(1, 2), S2 = c(2, 3))
   testthat::expect_error(prepare_deseq2_inputs(duplicate, metadata), "unique")
   missing <- data.frame(gene_id = "g1", S1 = 1)
-  testthat::expect_error(prepare_deseq2_inputs(missing, metadata), "missing sample column")
+  testthat::expect_error(prepare_deseq2_inputs(missing, metadata), "unknown samples")
 })
