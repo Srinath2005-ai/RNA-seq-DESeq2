@@ -1,34 +1,23 @@
-library(DESeq2)
+# Run the DESeq2 differential expression model.
+# Run r/14_deseq2_dataset.R first, or use scripts/run_deseq2.R.
 
-counts <- read.csv(
-  "data/processed/raw_counts_clean.csv",
-  check.names = FALSE
-)
+dataset_path <- file.path("results", "deseq2_dataset.rds")
+if (!file.exists(dataset_path)) {
+  stop("Missing ", dataset_path, ". Run r/14_deseq2_dataset.R first.")
+}
+if (!requireNamespace("DESeq2", quietly = TRUE)) {
+  stop("DESeq2 is missing. Install it through BiocManager before running this script.")
+}
 
-metadata <- read.csv(
-  "config/deseq2_metadata.csv",
-  stringsAsFactors = FALSE
-)
-count_matrix <- counts[,3:12]
-rownames(count_matrix) <- counts$gene_id
-count_matrix <- as.matrix(count_matrix)
+dds <- readRDS(dataset_path)
+dds <- DESeq2::DESeq(dds)
+results_dds <- DESeq2::results(dds)
 
-rownames(metadata) <- metadata$Sample
-metadata$Condition <- factor(metadata$Condition)
-
-dds <- DESeqDataSetFromMatrix(
-  countData = count_matrix,
-  colData = metadata,
-  design = ~ Condition
-)
-dds <- DESeq(dds)
-results_dds <- results(dds)
-head(results_dds)
-summary(results_dds)
-
-
-write.csv(
+dir.create("results", showWarnings = FALSE, recursive = TRUE)
+utils::write.csv(
   as.data.frame(results_dds),
-  "results/deseq2_results.csv"
+  file.path("results", "deseq2_results.csv"),
+  row.names = TRUE
 )
-dev.off()
+saveRDS(dds, dataset_path)
+message("Differential expression results saved to results/deseq2_results.csv")
