@@ -1,0 +1,39 @@
+# R session and IDE state
+.Rhistory
+.RData
+.RDataTmp*
+.Ruserdata
+.Rproj.user/
+
+# R package build/check output
+*.Rcheck/
+*.tar.gz
+renv/library/
+renv/staging/
+
+# Python and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system artefacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# Generated model artefacts (keep curated result tables and figures)
+*.RData
+*.RDataTmp*

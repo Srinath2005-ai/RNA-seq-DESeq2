@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, cite the repository and the relevant datasets and software."
+title: "RNA-seq differential expression analysis with DESeq2"
+type: software
+authors:
+  - family-names: Jainwar
+    given-names: Srinath
+version: 0.1.0
+repository-code: "https://github.com/Srinath2005-ai/RNA-seq-DESeq2"
+date-released: 2026-12-31
